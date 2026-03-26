@@ -1,141 +1,72 @@
-# 🤖 Meeting Agents AI
+# Meeting Agents AI
 
-An intelligent multi-agent system that converts meeting notes into **actionable tasks**, schedules them in **Google Calendar**, and sends **personalized emails** to attendees.
-
----
-
-## 🚀 Features
-
-* 🧠 **Multi-Agent Workflow**
-
-  * Agent 1: Summarizes meeting notes
-  * Agent 2: Extracts action items
-  * Agent 3: Assigns priorities
-  * Agent 4: Generates personalized messages
-
-* 📅 **Google Calendar Integration**
-
-  * Automatically creates events
-  * Supports date & time parsing
-  * Adds reminders
-
-* 📨 **Automated Email Sending**
-
-  * Sends task-specific emails to each attendee
-
-* 🔐 **Secure API Handling**
-
-  * Uses `.env` for API keys
-  * OAuth authentication for Google Calendar
+A multi-agent AI system that converts meeting notes into structured action items, schedules them in Google Calendar, and sends personalized emails to attendees.
 
 ---
 
-## 🛠 Tech Stack
+## Setup
 
-* **Python 3**
-* **Groq API (LLaMA 3.3 70B)**
-* **Google Calendar API**
-* **SMTP (Gmail)**
-* **python-dotenv**
-* **dateutil**
-
----
-
-## 📂 Project Structure
-
-```
-agenticai/
-│── meeting_agents.py
-│── credentials.json       # (DO NOT SHARE)
-│── token.json             # (AUTO GENERATED)
-│── .env                   # (API KEYS)
-│── .gitignore
-│── meeting_output.txt
-│── venv/
-```
-
----
-
-## ⚙️ Setup Instructions
-
-### 1️⃣ Clone the repository
-
-```
-git clone https://github.com/your-username/meeting-agents-ai.git
-cd meeting-agents-ai
-```
-
----
-
-### 2️⃣ Create virtual environment
-
-```
+```bash
 python -m venv venv
-venv\Scripts\activate   # Windows
-```
-
----
-
-### 3️⃣ Install dependencies
-
-```
+venv\Scripts\activate        # Windows
 pip install -r requirements.txt
-```
-
----
-
-### 4️⃣ Setup environment variables
-
-Create a `.env` file:
-
-```
-API_KEY=your_groq_api_key_here
-```
-
----
-
-### 5️⃣ Google Calendar Setup
-
-1. Go to Google Cloud Console
-2. Enable **Google Calendar API**
-3. Download `credentials.json`
-4. Place it in the project root
-
----
-
-### 6️⃣ Run the project
-
-```
 python meeting_agents.py
 ```
 
 ---
 
-## 🧠 How It Works
+## Requirements
+
+| Tool                | Purpose          |
+| ------------------- | ---------------- |
+| Python 3            | Core runtime     |
+| Groq API            | LLM processing   |
+| Google Calendar API | Event scheduling |
+| Gmail SMTP          | Email sending    |
+
+---
+
+## Folder Layout
+
+```
+agenticai/
+├── meeting_agents.py      # Main multi-agent script
+├── .env                   # API keys (ignored)
+├── credentials.json       # Google OAuth (ignored)
+├── token.json             # Auth token (auto-generated)
+├── meeting_output.txt     # Generated output
+├── .gitignore
+└── venv/
+```
+
+---
+
+## Workflow
 
 1. User inputs:
 
    * Email credentials
-   * Attendee details
+   * Attendees
    * Meeting notes
 
-2. AI Agents process:
+2. Agents process:
 
-   * Extract structured data
-   * Identify tasks & deadlines
-   * Assign priorities
+   * **Agent 1** → Summarize notes
+   * **Agent 2** → Extract action items
+   * **Agent 3** → Assign priorities
+   * **Agent 4** → Generate messages
 
-3. System:
+3. System actions:
 
-   * 📅 Creates calendar events
-   * 📨 Sends emails
-   * 📝 Saves output to file
+   * 📅 Create Google Calendar events
+   * 📨 Send emails to attendees
+   * 📝 Save results to file
 
 ---
 
-## 📸 Example Output
+## Example Output
 
-```
+```bash
 📅 Sajeer — Fix login bug
 🕖 7:00 PM – 8:00 PM
 📆 27 March 2026
@@ -143,32 +74,41 @@ python meeting_agents.py
 
 ---
 
-## 🔒 Security Notes
+## Environment Variables
 
-⚠️ Never commit these files:
+Create a `.env` file:
 
-* `.env`
-* `token.json`
-* `credentials.json`
-
----
-
-## 🧩 Future Improvements
-
-* ⏱ Smart scheduling (avoid conflicts)
-* 🧠 JSON-based structured outputs
-* 🎙 Voice input support
-* 🖥 Desktop UI (Tauri / Electron)
-* ☁️ Deploy as SaaS
+```env
+API_KEY=your_groq_api_key
+```
 
 ---
 
-## 👨‍💻 Author
+## Google Calendar Setup
 
-**Syro**
+1. Go to Google Cloud Console
+2. Enable Google Calendar API
+3. Download `credentials.json`
+4. Place it in project root
+5. Run app → login once → `token.json` auto-created
 
 ---
 
-## ⭐ If you like this project
+## Things to Know
 
-Give it a ⭐ on GitHub and share it!
+* Uses multi-agent architecture for task automation
+* Deadlines are parsed into real date-time events
+* OAuth is cached using `token.json`
+* `.env`, `credentials.json`, and `token.json` must NOT be committed
+
+---
+
+## Future Improvements
+
+* Smart scheduling (avoid time conflicts)
+* JSON-based structured outputs
+* Voice input support
+* Desktop UI (Tauri / Electron)
+* SaaS deployment
+
+---
