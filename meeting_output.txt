@@ -1,0 +1,21 @@
+=== STRUCTURED SUMMARY ===
+It seems like you've mentioned a meeting scheduled for tomorrow from 6:00 pm to 7:00 pm. However, I don't have any specific notes about the meeting. Could you please provide more details or the meeting notes so I can summarize the attendees, topics discussed, and decisions made for you?
+
+=== ACTION ITEMS ===
+PERSON: User
+TASK: Provide meeting notes or details
+DEADLINE: 27 March 2026 5:00 PM
+---
+
+=== PRIORITIES ===
+PERSON: User
+TASK: Provide meeting notes or details
+DEADLINE: 27 March 2026 5:00 PM
+PRIORITY: HIGH 
+
+Since the deadline is very close (today), it's essential to complete this task as soon as possible to meet the deadline.
+
+=== MESSAGES ===
+NAME: Sajeer
+MESSAGE: Please provide the meeting notes or details as soon as possible, as the deadline of 27 March 2026 5:00 PM is approaching and it's a high-priority task.
+---
